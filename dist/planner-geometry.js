@@ -90,6 +90,17 @@ const models = [
     "source": "https://cirrusaircraft.com/wp-content/uploads/2024/01/International_SR22_PriceList_2026.pdf"
   },
   {
+    "id": "da42",
+    "name": "Diamond DA42",
+    "type": "DA42-VI \u00b7 twin-engine piston",
+    "shape": "twin",
+    "span": 44.5,
+    "length": 28.083333333333332,
+    "color": "#b3c8a0",
+    "dimensions": "44\u2032 6\u2033 span \u00b7 28\u2032 1\u2033 long",
+    "source": "https://www.diamondaircraft.com/fileadmin/diamondaircraft/documents/da42/DA42_DiamondAircraft_4pager_2026_digital.pdf"
+},
+  {
     "id": "cessna",
     "name": "Cessna 185F",
     "type": "Skywagon · tailwheel",
@@ -140,6 +151,8 @@ const pc12Plan=points=>points.map(([x,y])=>[(x-511)/926,(y-514)/828]);
 // SR22 supplied drawing: nose y=205, tail y=492, wing span x=7..438.
 const sr22Plan=points=>points.map(([x,y])=>[(x-222.5)/431,(y-348.5)/287]);
 const profiles = {
+ // DA42-VI: slender low wing, winglets, twin nacelles, bubble cabin and T-tail.
+ da42:{body:[[-.5,0],[-.476,.009],[-.435,.018],[-.365,.027],[-.29,.037],[-.22,.041],[-.105,.039],[.015,.032],[.10,.024],[.23,.014],[.36,.008],[.47,.004],[.5,0]],wing:[[.028,-.115],[.13,-.115],[.30,-.088],[.477,-.035],[.493,-.02],[.5,.018],[.5,.065],[.476,.042],[.30,.056],[.14,.092],[.026,.098]],tail:[[.006,.325],[.125,.367],[.14,.382],[.144,.444],[.134,.451],[.006,.445]],engines:[[-.126,-.36,.025,.37],[.126,-.36,.025,.37]],props:[[-.126,-.352,.070],[.126,-.352,.070]],winglets:true,cockpit:-.27,windows:1},
  // C90B: new reference planform scaled to the catalog span and length.
  king: {body:[[-.5,0],[-.475,.010],[-.423,.022],[-.357,.035],[-.30,.045],[-.244,.049],[-.160,.051],[-.066,.047],[.030,.039],[.14,.030],[.255,.023],[.334,.014],[.41,.007],[.477,.005],[.5,0]],wing:c90Plan([[480,391],[583,390],[625,405],[845,413],[851,418],[851,456],[599,503],[482,503]]).map(([x,y])=>[x*823/822,y]),tail:c90Plan([[446,762],[575,817],[581,822],[582,832],[582,850],[579,853],[450,836],[443,834]]),engines:[[-.154,-.439,.023,.311],[.154,-.439,.023,.311]],props:[[-.154,-.412,.082],[.154,-.412,.082]],cockpit:-.30,windows:4},
  // B200 planform traced proportionally from the supplied September 28 three-view diagram.
@@ -226,7 +239,11 @@ function aircraftMarkup(model, {selected=false,conflict=false,overlap=false}={})
  const polygon=({kind,points})=>`<polygon class="aircraft-${kind}" points="${points.map(p=>p.join(',')).join(' ')}" fill="${kind==='prop'?'#344d5b':color}" stroke="${outline}" stroke-width="${kind==='prop'?.055:.095}" stroke-linejoin="round"/>`;
  const x=v=>v*model.span,y=v=>v*model.length;
  let details='';
- if(model.id==='king'){
+ if(model.id==='da42'){
+  details+=`<path d="M0 ${y(-.335)}Q${x(.036)} ${y(-.331)} ${x(.037)} ${y(-.239)}L${x(.035)} ${y(-.099)}Q0 ${y(-.06)} ${x(-.035)} ${y(-.099)}L${x(-.037)} ${y(-.239)}Q${x(-.036)} ${y(-.331)} 0 ${y(-.335)}Z" fill="#243e51"/><path d="M${x(-.036)} ${y(-.236)}Q0 ${y(-.266)} ${x(.036)} ${y(-.236)}M0 ${y(-.248)}V${y(-.08)}" fill="none" stroke="${color}" stroke-width=".12"/>`;
+  for(const sign of [-1,1])details+=`<path d="M${x(sign*.032)} ${y(-.071)}L${x(sign*.029)} ${y(.012)}L${x(sign*.013)} ${y(.025)}L${x(sign*.014)} ${y(-.065)}Z" fill="#294654"/><path d="M${x(sign*.045)} ${y(.063)}L${x(sign*.30)} ${y(.024)}L${x(sign*.472)} ${y(.015)}M${x(sign*.31)} ${y(-.078)}V${y(.051)}M${x(sign*.012)} ${y(.418)}H${x(sign*.135)}M${x(sign*.126)} ${y(-.30)}V${y(-.03)}" fill="none" stroke="#294654" stroke-width=".065"/>`;
+ }
+ else if(model.id==='king'){
   details+=`<path d="M${x(-.041)} ${y(-.281)}L${x(-.039)} ${y(-.303)}Q0 ${y(-.333)} ${x(.039)} ${y(-.303)}L${x(.041)} ${y(-.281)}Q0 ${y(-.29)} ${x(-.041)} ${y(-.281)}Z" fill="#243e51"/><path d="M0 ${y(-.324)}V${y(-.285)}" stroke="${color}" stroke-width=".12"/>`;
   for(const sign of [-1,1]){
    for(const [wy,wx] of [[-.246,.046],[-.180,.047],[-.132,.047],[-.095,.046],[.030,.035]])details+=`<ellipse cx="${x(sign*wx)}" cy="${y(wy)}" rx="${x(.004)}" ry="${y(.012)}" fill="#294654"/>`;
