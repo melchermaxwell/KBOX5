@@ -21,6 +21,7 @@ For console-managed build settings, use the same configuration as `amplify.yml`:
 - `dist/index.html`: page content
 - `dist/style.css`: responsive styles
 - `dist/app.js`: navigation and email pop-up source
+- `dist/analytics.js`: LogRocket session recording setup
 - `dist/planner-geometry.js`: aircraft dimensions and overlap calculations
 - `dist/planner-share.js`: versioned URL layout encoding and validation
 - `dist/planner.js`: interactive planner source
@@ -40,8 +41,14 @@ The planner is illustrative, excludes door/height/interior/maneuvering clearance
 
 Developers with Node.js can run `node --test planner.test.mjs planner-share.test.mjs aircraft-3d.test.mjs` to check the geometry. Node is only needed for these optional automated checks, never for using the site.
 
-The six JavaScript source files are embedded in `dist/index.html` so the aircraft picker does not rely on loading adjacent scripts through `file://`. After editing a JavaScript source file, run `python3 scripts/embed-scripts.py` to refresh the inline copy. Visitors do not need Python or Node.
+The seven JavaScript source files are embedded in `dist/index.html` so the aircraft picker does not rely on loading adjacent scripts through `file://`. After editing a JavaScript source file, run `python3 scripts/embed-scripts.py` to refresh the inline copy. Visitors do not need Python or Node.
 
 ## Experimental 3D door view
 
 Select 3D Door View to move the camera to the apron. Click the door or use its button to animate the two folding leaves. Return to Top View to edit the same aircraft arrangement. This offline canvas renderer uses the existing footprint geometry with illustrative aircraft volumes, a 9 ft restroom and an assumed 18 ft door/20 ft wall height. These heights are not specifications or clearance checks. No external 3D library or server is required. Scene source: `dist/planner-3d.js`; model meshes: `dist/aircraft-3d.js`. Aircraft now have individually estimated side profiles, tail types, propellers, engine intakes, glazing and round landing gear. See [reference notes](docs/aircraft-3d-references.md) for sources and per-model limitations.
+
+## Session recording
+
+LogRocket is configured for project `jj0bj9/kbox5` using its [official script-tag SDK](https://docs.logrocket.com/docs/quickstart). The inline bootstrap in the page head loads the SDK asynchronously and initializes it when available. No npm installation or build step is required, and a blocked SDK download does not prevent the planner from running.
+
+Recording runs on HTTP/HTTPS visits, including local HTTP previews; direct `file://` visits skip loading LogRocket so offline use stays independent. Recording requires internet access. The project ID is a public client identifier, not a secret. No user identity or custom events are added. After deployment, verify new sessions in the LogRocket dashboard.
