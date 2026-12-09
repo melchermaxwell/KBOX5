@@ -27,3 +27,12 @@ test('refined C90 keeps catalog extents and produces nondegenerate surface trian
  for(const f of faces){const [p,q,r]=f.points,a=q.map((v,i)=>v-p[i]),b=r.map((v,i)=>v-p[i]);assert.ok(Math.hypot(a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0])>1e-10,f.kind);}
  assert.equal(JSON.stringify(m),original,'3D generation must not change the catalog model');
 });
+test('DA42 has twin three-blade props, winglets and an elevated T-tail',()=>{
+ const f=mesh(model('da42'));
+ assert.equal(f.filter(p=>p.kind==='propeller').length,6);
+ assert.ok(f.some(p=>p.kind==='winglet'));
+ const tail=f.filter(p=>p.kind==='tailplane').flatMap(p=>p.points);
+ assert.ok(Math.min(...tail.map(p=>p[2]))>7.8);
+ assert.ok(f.filter(p=>p.kind==='nacelle').some(p=>p.points.every(v=>v[0]<0)));
+ assert.ok(f.filter(p=>p.kind==='nacelle').some(p=>p.points.every(v=>v[0]>0)));
+});
