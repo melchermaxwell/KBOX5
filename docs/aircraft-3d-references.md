@@ -44,3 +44,25 @@ The cockpit follow-up maps the approved 2D curved windshield band onto the 3D hu
 
 ### Diamond DA42-VI addition — December 9
 Added the DA42-VI using Diamond's [2026 specifications](https://www.diamondaircraft.com/fileadmin/diamondaircraft/documents/da42/DA42_DiamondAircraft_4pager_2026_digital.pdf): 44 ft 6 in span and 28 ft 1 in length (manufacturer's rounded imperial values). The original schematic depicts slender low wings, winglets, twin nacelles, three-blade propellers, cabin glazing and a T-tail. Component heights and detailed contours remain illustrative. Existing Pilatus PC-12 NG geometry and saved-layout identifiers are retained.
+
+### DA42-VI manual-based refinement — December 9, 2026
+
+The supplied AFM **7.01.16-E, Revision 7 (02-Oct-2024)** states on printed page 1-4 that it applies to the DA 42 NG with **MÄM 42-600** installed. This is the configuration used here for the requested DA42-VI. Used its dimensional table (1-6/1-7, PDF pages 26/27) and three-view drawing (1-20, PDF page 40). The supplied AMM **7.02.15, Revision 6 (12-May-2025)** provides dimensions in 06-00-00, pages 2–4 (PDF pages 246–248), and VI cowling details in **71-11-00**, pages 1–3 (PDF pages 2069–2071). The unmodified NG cowling in 71-10 was not used.
+
+Model coordinates now convert from the manuals' SI values rather than their inconsistently rounded imperial labels:
+
+| Measurement | Model value | Reference |
+| --- | --- | --- |
+| Overall span including ACL housings | 13.55 m | AFM 1-6; AMM 06-00-00 p. 3 |
+| Wing span excluding ACL housings | 13.42 m | Same |
+| Overall length | 8.56 m | Same |
+| Nominal overall height | 2.49 m | Same |
+| Horizontal-tail span | 3.50 m | AMM 06-00-00 p. 3 |
+| Main-wheel track | 2.95 m | AFM 1-7; AMM 06-00-00 p. 4 |
+| Wheelbase | 1.735 m | Same |
+| Propeller diameter, MÄM 42-600 | 1.90 m | AFM 1-20; AMM 06-00-00 p. 2 |
+| Outer-wing dihedral | 5.5 degrees | AMM 06-00-00 p. 3; AFM gives 5 degrees overall |
+
+The top view follows the AFM plan proportions, including shaped nacelles, the canopy and separate rear windows, baggage hatches, wing control-surface seams, swept winglets, and the narrower tail. The dedicated 3D mesh adds curved airfoil sections, the low nose and raised cabin, a tapered tail boom, VI split cowlings with cooling inlets and a left-side scoop, exhaust outlets, pointed spinners, three-blade propellers, and more detailed retractable gear. Back-face culling on the closed surfaces avoids rear/lower surfaces painting through visible ones.
+
+The manuals describe their dimensions as approximate. Overall extents, tail span, gear spacing, and propeller diameter are regression-tested; undimensioned contours, intake sizes, and fine component locations remain visual interpretations. The planner still does not certify clearance or simulate propeller sweep. The supplied manuals stay outside the public site and repository; no PDF copies are published. Saved `da42` layouts remain compatible.

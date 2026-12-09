@@ -29,6 +29,9 @@ function draw(){
   const a=plane.angle*Math.PI/180,c=Math.cos(a),s=Math.sin(a);
   for(const part of globalThis.KBOX5Aircraft3D.mesh(plane.model)){
    const points=part.points.map(([x,y,z])=>[plane.x+x*c-y*s,plane.y+x*s+y*c,z]);
+   // Closed DA42 surfaces carry outward winding. Hide their back faces
+   // before painter sorting so thin lower surfaces cannot stripe through the top.
+   if(part.cullBackFace){const [p,q,r]=points,u=q.map((v,i)=>v-p[i]),v=r.map((n,i)=>n-p[i]),normal=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],eye=[32.5,30+110*tilt,130-110*tilt];if(normal.reduce((sum,n,i)=>sum+n*(eye[i]-p[i]),0)<=0)continue;}
    // Small surface quads are shaded without wireframe seams.
    face(points,part.color,null);
   }

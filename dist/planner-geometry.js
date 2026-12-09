@@ -91,15 +91,15 @@ const models = [
   },
   {
     "id": "da42",
-    "name": "Diamond DA42",
-    "type": "DA42-VI \u00b7 twin-engine piston",
+    "name": "Diamond DA42-VI",
+    "type": "Twin-engine piston · span includes lights",
     "shape": "twin",
-    "span": 44.5,
-    "length": 28.083333333333332,
+    "span": 13.55 / 0.3048,
+    "length": 8.56 / 0.3048,
     "color": "#b3c8a0",
-    "dimensions": "44\u2032 6\u2033 span \u00b7 28\u2032 1\u2033 long",
+    "dimensions": "44′ 5½″ span · 28′ 1″ long",
     "source": "https://www.diamondaircraft.com/fileadmin/diamondaircraft/documents/da42/DA42_DiamondAircraft_4pager_2026_digital.pdf"
-},
+  },
   {
     "id": "cessna",
     "name": "Cessna 185F",
@@ -151,8 +151,12 @@ const pc12Plan=points=>points.map(([x,y])=>[(x-511)/926,(y-514)/828]);
 // SR22 supplied drawing: nose y=205, tail y=492, wing span x=7..438.
 const sr22Plan=points=>points.map(([x,y])=>[(x-222.5)/431,(y-348.5)/287]);
 const profiles = {
- // DA42-VI: slender low wing, winglets, twin nacelles, bubble cabin and T-tail.
- da42:{body:[[-.5,0],[-.476,.009],[-.435,.018],[-.365,.027],[-.29,.037],[-.22,.041],[-.105,.039],[.015,.032],[.10,.024],[.23,.014],[.36,.008],[.47,.004],[.5,0]],wing:[[.028,-.115],[.13,-.115],[.30,-.088],[.477,-.035],[.493,-.02],[.5,.018],[.5,.065],[.476,.042],[.30,.056],[.14,.092],[.026,.098]],tail:[[.006,.325],[.125,.367],[.14,.382],[.144,.444],[.134,.451],[.006,.445]],engines:[[-.126,-.36,.025,.37],[.126,-.36,.025,.37]],props:[[-.126,-.352,.070],[.126,-.352,.070]],winglets:true,cockpit:-.27,windows:1},
+ // DA42-VI / MÄM 42-600: AFM Rev 7, 1-20 plan; metric extents include ACL.
+ // Body/nacelle stations are traced proportions; tail span is AMM 06-00-00's 3.50 m.
+ da42:{body:[[-.5,0],[-.494,.008],[-.478,.014],[-.438,.023],[-.38,.031],[-.30,.039],[-.22,.043],[-.12,.045],[-.02,.043],[.055,.038],[.15,.023],[.25,.014],[.38,.007],[.485,.003],[.5,0]],
+  wing:[[.039,-.213],[.148,-.185],[.476,-.175],[.491,-.147],[.5,-.045],[.495,-.035],[.480,-.067],[.148,-.032],[.039,-.012]],
+  tail:[[0,.382],[.118,.426],[.129151291512915,.46],[.129151291512915,.49],[.04,.495],[0,.5]],
+  engines:[[-.12145,-.354,.030,.375],[.12145,-.354,.030,.375]],props:[[-.12145,-.311, .95/13.55],[.12145,-.311,.95/13.55]],winglets:true,cockpit:-.20,windows:1},
  // C90B: new reference planform scaled to the catalog span and length.
  king: {body:[[-.5,0],[-.475,.010],[-.423,.022],[-.357,.035],[-.30,.045],[-.244,.049],[-.160,.051],[-.066,.047],[.030,.039],[.14,.030],[.255,.023],[.334,.014],[.41,.007],[.477,.005],[.5,0]],wing:c90Plan([[480,391],[583,390],[625,405],[845,413],[851,418],[851,456],[599,503],[482,503]]).map(([x,y])=>[x*823/822,y]),tail:c90Plan([[446,762],[575,817],[581,822],[582,832],[582,850],[579,853],[450,836],[443,834]]),engines:[[-.154,-.439,.023,.311],[.154,-.439,.023,.311]],props:[[-.154,-.412,.082],[.154,-.412,.082]],cockpit:-.30,windows:4},
  // B200 planform traced proportionally from the supplied September 28 three-view diagram.
@@ -199,6 +203,7 @@ function anatomy(model) {
   if(model.id==='bravo'||model.id==='phenom')add('engine',[[x-w*.60,y],[x+w*.60,y],[x+w*.9,y+.009],[x+w,y+length*.30],[x+w*.9,y+length*.70],[x+w*.58,y+length*.98],[x,y+length],[x-w*.58,y+length*.98],[x-w*.9,y+length*.70],[x-w,y+length*.30],[x-w*.9,y+.009]]);
   else if(model.id==='king200')add('engine',[[x,y],[x+w*.48,y+.011],[x+w*.66,y+.042],[x+w*.98,y+.052],[x+w,y+.091],[x+w*.71,y+.098],[x+w*.71,y+.16],[x+w*.60,y+.225],[x+w*.30,y+.285],[x,y+length],[x-w*.30,y+.285],[x-w*.60,y+.225],[x-w*.71,y+.16],[x-w*.71,y+.098],[x-w,y+.091],[x-w*.98,y+.052],[x-w*.66,y+.042],[x-w*.48,y+.011]]);
   else if(model.id==='king')add('engine',[[x,y],[x+w*.30,y+.008],[x+w*.52,y+.026],[x+w*.64,y+.046],[x+w*.78,y+.076],[x+w*.90,y+.109],[x+w*.94,y+.160],[x+w*.86,y+.216],[x+w*.61,y+.267],[x+w*.30,y+.299],[x,y+length],[x-w*.30,y+.299],[x-w*.61,y+.267],[x-w*.86,y+.216],[x-w*.94,y+.160],[x-w*.90,y+.109],[x-w*.78,y+.076],[x-w*.64,y+.046],[x-w*.52,y+.026],[x-w*.30,y+.008]]);
+  else if(model.id==='da42')add('engine',[[x,y],[x+w*.25,y+.013],[x+w*.43,y+.043],[x+w*.78,y+.060],[x+w*.97,y+.086],[x+w,y+.116],[x+w*.80,y+.158],[x+w*.76,y+.226],[x+w*.69,y+.330],[x+w*.57,y+length],[x-w*.57,y+length],[x-w*.69,y+.330],[x-w*.76,y+.226],[x-w*.80,y+.158],[x-w,y+.116],[x-w*.97,y+.086],[x-w*.78,y+.060],[x-w*.43,y+.043],[x-w*.25,y+.013]]);
   else add('engine',nacelle(x,y,w,length));
  }
  if(profile.dorsal)add('engine',[[-.028,.020],[.028,.020],[.025,.14],[.016,.25],[.007,.265],[-.007,.265],[-.016,.25],[-.025,.14]]);
@@ -240,8 +245,15 @@ function aircraftMarkup(model, {selected=false,conflict=false,overlap=false}={})
  const x=v=>v*model.span,y=v=>v*model.length;
  let details='';
  if(model.id==='da42'){
-  details+=`<path d="M0 ${y(-.335)}Q${x(.036)} ${y(-.331)} ${x(.037)} ${y(-.239)}L${x(.035)} ${y(-.099)}Q0 ${y(-.06)} ${x(-.035)} ${y(-.099)}L${x(-.037)} ${y(-.239)}Q${x(-.036)} ${y(-.331)} 0 ${y(-.335)}Z" fill="#243e51"/><path d="M${x(-.036)} ${y(-.236)}Q0 ${y(-.266)} ${x(.036)} ${y(-.236)}M0 ${y(-.248)}V${y(-.08)}" fill="none" stroke="${color}" stroke-width=".12"/>`;
-  for(const sign of [-1,1])details+=`<path d="M${x(sign*.032)} ${y(-.071)}L${x(sign*.029)} ${y(.012)}L${x(sign*.013)} ${y(.025)}L${x(sign*.014)} ${y(-.065)}Z" fill="#294654"/><path d="M${x(sign*.045)} ${y(.063)}L${x(sign*.30)} ${y(.024)}L${x(sign*.472)} ${y(.015)}M${x(sign*.31)} ${y(-.078)}V${y(.051)}M${x(sign*.012)} ${y(.418)}H${x(sign*.135)}M${x(sign*.126)} ${y(-.30)}V${y(-.03)}" fill="none" stroke="#294654" stroke-width=".065"/>`;
+  // Front canopy with its center brace, separate rear cabin windows, and nose baggage doors.
+  details+=`<path d="M${x(-.038)} ${y(-.266)}Q0 ${y(-.29)} ${x(.038)} ${y(-.266)}L${x(.041)} ${y(-.144)}Q0 ${y(-.12)} ${x(-.041)} ${y(-.144)}Z" fill="#243e51"/><path d="M0 ${y(-.279)}V${y(-.134)}" stroke="${color}" stroke-width=".10"/>`;
+  for(const sign of [-1,1]){
+   details+=`<path d="M${x(sign*.022)} ${y(-.128)}Q${x(sign*.035)} ${y(-.125)} ${x(sign*.042)} ${y(-.133)}L${x(sign*.040)} ${y(-.005)}Q${x(sign*.030)} ${y(.018)} ${x(sign*.023)} ${y(.008)}Z" fill="#294654"/>`;
+   details+=`<path d="M${x(sign*.012)} ${y(-.425)}L${x(sign*.027)} ${y(-.431)}L${x(sign*.033)} ${y(-.345)}Q${x(sign*.022)} ${y(-.336)} ${x(sign*.015)} ${y(-.348)}Z M${x(sign*.042)} ${y(-.275)}Q${x(sign*.048)} ${y(-.19)} ${x(sign*.044)} ${y(-.135)} M${x(sign*.044)} ${y(-.042)}L${x(sign*.475)} ${y(-.087)} M${x(sign*.352)} ${y(-.076)}L${x(sign*.352)} ${y(-.167)} M${x(sign*.02)} ${y(.47)}L${x(sign*.119)} ${y(.47)}" fill="none" stroke="#47606b" stroke-width=".055"/>`;
+   const ex=sign*.12145;
+   details+=`<path d="M${x(ex-.014)} ${y(-.309)}Q${x(ex)} ${y(-.301)} ${x(ex+.014)} ${y(-.309)} M${x(ex)} ${y(-.294)}V${y(-.172)} M${x(ex-.022)} ${y(-.170)}Q${x(ex)} ${y(-.155)} ${x(ex+.022)} ${y(-.170)}" fill="none" stroke="#47606b" stroke-width=".065"/><path d="M${x(ex-.022)} ${y(-.265)}L${x(ex-.012)} ${y(-.253)}L${x(ex-.012)} ${y(-.211)}L${x(ex-.023)} ${y(-.23)}Z" fill="#294654"/>`;
+   details+=`<path d="M${x(sign*.481)} ${y(-.170)}L${x(sign*.492)} ${y(-.085)}L${x(sign*.496)} ${y(-.044)} M0 ${y(.18)}L${x(sign*.005)} ${y(.38)}L0 ${y(.496)}" fill="none" stroke="#47606b" stroke-width=".065"/>`;
+  }
  }
  else if(model.id==='king'){
   details+=`<path d="M${x(-.041)} ${y(-.281)}L${x(-.039)} ${y(-.303)}Q0 ${y(-.333)} ${x(.039)} ${y(-.303)}L${x(.041)} ${y(-.281)}Q0 ${y(-.29)} ${x(-.041)} ${y(-.281)}Z" fill="#243e51"/><path d="M0 ${y(-.324)}V${y(-.285)}" stroke="${color}" stroke-width=".12"/>`;
